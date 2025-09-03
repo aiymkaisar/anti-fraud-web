@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaqCyber</title>
+
+    <!-- 1. Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap"
+          rel="stylesheet">
+
+    <!-- 2. Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+          integrity="…"
+          crossorigin="anonymous"/>
+
+    <!-- 3. Ваш CSS -->
+    <link rel="stylesheet" th:href="@{/css/welcome.css}"/>
+
+    <!-- 4. OwlCarousel -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css"/>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"/>
+</head>
+<body>
+<img th:src="@{/images/technology.jpeg}" alt="" class="bg"/>
+
+<header>
+    <input type="checkbox" id="toggler">
+    <label for="toggler" class="fas fa-bars"></label>
+    <div class="logo-container">
+        <i class="fas fa-shield-alt logo-icon"></i>
+        <a href="#" class="logo">Saq<span>Cyber</span></a>
+    </div>
+
+    <nav class="navbar">
+        <a href="#home" th:text="#{nav.home}">aqparat</a>
+        <a href="#contact" th:text="#{nav.contact}">bailanys</a>
+        <a href="#services" th:text="#{nav.services}">qyzmetter</a>
+        <a href="#review" th:text="#{nav.review}">paidaly</a>
+
+        <div class="dropdown">
+            <button class="dropbtn">
+                <i class="fas fa-globe"></i>
+            </button>
+            <div class="dropdown-content">
+                <a href="?lang=kz" th:text="#{nav.language.kaz}">KAZ</a>
+                <a href="?lang=ru" th:text="#{nav.language.rus}">RUS</a>
+                <a href="?lang=en" th:text="#{nav.language.eng}">ENG</a>
+                <a href="?lang=qz" th:text="#{nav.language.qz}">QAZ</a>
+            </div>
+        </div>
+
+
+        <a th:href="@{/profile}" class="user-link" title="Kiry">
+            <i class="fas fa-user-circle"></i>
+        </a>
+    </nav>
+</header>
+
+
+<section class="home" >
+    <div class="content">
+        <h3 th:text="#{home.title}">Ózińizdi alaiaqtyqtan qorgańyz</h3>
+        <p th:text="#{home.description}">Qaýipsizdik qaterlerin olar problemaga aınalganga deıin anyqtańyz jáne joıyńyz.</p>
+        <a th:href="@{/fraud-test-page}" class="btn" th:text="#{home.button}">Test ótý</a>
+    </div>
+    <div class="image-container">
+        <img src="/images/home01.JPG" alt="Security" class="animated-image">
+    </div>
+</section>
+
+
+<section class="game-section" id="home">
+    <h2 class="line-title" th:text="#{fraud.title}">Kıber alaıaqtyqtyń túrleri</h2>
+    <div class="owl-carousel custom-carousel owl-theme">
+
+        <div class="item active" style="background-image: url(images/2818.png);">
+            <div class="item-desc">
+                <h3 th:text="#{fraud.phishing.title}">Phishing</h3>
+                <p th:text="#{fraud.phishing.description}">Fıshıng – alaıaqtar jalǵan hattar nemese habarlamalar taratyp, ózderin senimdi uıymdardyń (bankter, áleýmettik jeliler) atynan kórsetedi.
+                    Olar qurbandardyń qupıa sózderin, karta derekterin nemese basqa qupıa aqparattaryn aldaý jolymen ıemdenýge tyrysady.</p>
+            </div>
+        </div>
+        <div class="item" style="background-image: url(images/1640.png);">
+            <div class="item-desc">
+                <h3 th:text="#{fraud.vishing.title}">Vishing</h3>
+                <p th:text="#{fraud.vishing.description}">Vıshıng (daýys fıshıngi) – alaıaqtar qurbanǵa qońyraý shalyp, bankterdiń, polısıanyń nemese basqa uıymdardyń qyzmetkerleri retinde tanysady.
+                    Olar ártúrli syltaýlarmen jeke málimetterdi nemese aqshany alýǵa áreket jasaıdy.</p>
+            </div>
+        </div>
+        <div class="item" style="background-image: url(images/4900.png);">
+            <div class="item-desc">
+                <h3 th:text="#{fraud.smishing.title}">Smishing</h3>
+                <p th:text="#{fraud.smishing.description}">Smıshıng (SMS-fıshıng) – jalǵan veb-saıttarǵa siltemeleri bar nemese jeke aqparatty berý týraly suranymdary bar alaıaqtyq SMS-habarlamalardy jiberý.</p>
+            </div>
+        </div>
+        <div class="item" style="background-image: url(images/0549.png);">
+            <div class="item-desc">
+                <h3 th:text="#{fraud.identity_theft.title}">Identity Theft</h3>
+                <p th:text="#{fraud.identity_theft.description}" >Jeke derekterdi urlaý (Identity theft) – alaıaqtar urlanǵan derekterdi (pasporttyq, banktik málimetter, akkaýnttar)
+                    paıdalanyp, nesıeler rásimdeıdi, satyp alýlar jasaıdy nemese basqa da alaıaqtyq áreketterdi júzege asyrady.</p>
+            </div>
+        </div>
+        <div class="item" style="background-image: url(images/0821.png);">
+            <div class="item-desc">
+                <h3 th:text="#{fraud.shopping_fraud.title}">Shopping Fraud</h3>
+                <p th:text="#{fraud.shopping_fraud.description}">Nesıeler rásimdeıedi, satyp alýlar jasaıady nemese basqa da
+                    alaıaqtyq áreketterdi júzege asyrady.onda satyp alýshylar aqsha aýdarady, biraq taýaryn ala almaıdy.</p>
+            </div>
+        </div>
+        <div class="item" style="background-image: url(images/1043.png);">
+            <div class="item-desc">
+                <h3 th:text="#{fraud.romance_scam.title}">Romance Scam</h3>
+                <p th:text="#{fraud.romance_scam.description}">Romantıkalyq alaıaqtyq – alaıaqtar áleýmettik jelilerde nemese tanysý saıttarynda qurbandarmen tanysyp,
+                    senimdi qarym-qatynas ornatady. Keıin olar túrli qaıǵyly oqıǵalardy oılap taýyp, aqshany aldaý jolymen alady.</p>
+            </div>
+        </div>
+    </div>
+    </div>
+</section>
+
+
+
+
+
+
+<section class="contact-us" id="contact">
+    <h1 class="heading" th:text="#{contact.title}"> Alaıaqtardyń nómirin nemese saıt siltemesin qosyńyz! </h1>
+    <div class="info-boxes">
+        <div class="info-box">
+            <div class="icons"><i class="fa-solid fa-link"></i></div>
+        </div>
+        <div class="info-box">
+            <div class="icons"><i class="fa-regular fa-calendar-days"></i></div>
+        </div>
+        <div class="info-box">
+            <div class="icons"><i class="fa-solid fa-question"></i></div>
+        </div>
+    </div>
+    <form class="contact-form" action="/admin/submitMessage" method="POST">
+        <div class="form-group">
+            <label for="link" th:text="#{contact.link}">Silteme nemese nómir</label>
+            <input type="text" id="link" name="text" required>
+        </div>
+        <div class="form-group">
+            <label for="date" th:text="#{contact.date}">Kùni</label>
+            <input id="date" type="date" name="date" required>
+        </div>
+        <div class="form-group">
+            <label for="message" th:text="#{contact.message}">Alaiaqtyq belgiler</label>
+            <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit" class="btn" th:text="#{contact.button}">Jiberý</button>
+    </form>
+
+
+</section>
+
+<section class="info-section">
+    <p th:text="#{info.section.text}">
+        72,4% Qazaqstan paıdalanýshylary 2024 jyldyń qańtar-qarasha ailary aralygynda spam-qońyraýlar aldy
+    </p>
+</section>
+
+
+
+
+
+<h2 style="color: #1e293b; font-size: 3rem; text-align: center; margin-top: 50px; text-transform: none;" th:text="#{chatbot.safety.text}" id="services">
+    Qaýipsiz bolyńyz-jyldam tekserý jáne qorǵaý úshin chatbotty paıdalanyńyz!
+</h2>
+
+<section class="chatbot-section" >
+    <div class="image-container">
+        <img src="images/laptop.png" alt="Chatbot Image">
+    </div>
+    <div class="text-container">
+        <h2 th:text="#{chatbot.title}">📢 Chat  kómekshi</h2>
+        <h3 th:text="#{chatbot.subtitle}">Sizge alaıaqtyqtan qalai qorganýga kómektesedi?</h3>
+        <p th:text="#{chatbot.description}">Bizdiń chat-bot — ınternet-alaiaqtarmen kúreste sizdiń jeke kómekshińiz! Ol:</p>
+        <p th:text="#{chatbot.feature1}">✅ Saitty nemese telefon nómirin alaiaqtar bazasynda tekseredi.</p>
+        <p th:text="#{chatbot.feature2}">✅ Tanymal aldaý shemalary jáne olardan qalai aýlaq bolý kerektigi týraly bilińiz.</p>
+        <p th:text="#{chatbot.feature3}">✅ Qaýipsiz satyp alý jáne derekterdi qorǵaý boiynsha keńester alyńyz.</p>
+        <p th:text="#{chatbot.feature4}">✅ Kúdikti resýrs týraly habarlaý jáne basqa paidalanýshylarǵa kómektesý.</p>
+        <a href="/chatbot.html" class="btn" th:text="#{chatbot.button}">Kóry</a>
+    </div>
+</section>
+
+<div id="review">
+<h1 class="heading" th:text="#{password.check}"> Qupıa sózińizdiń qaýipsizdigin tekserińiz! </h1>
+<div class="bg-wrapper">
+    <section class="password-section">
+        <h2 th:text="#{password.test}">Qupıa sózdi tekserý jáne qupıa sóz generatory</h2>
+
+        <div class="form-section">
+            <!-- Проверка пароля -->
+            <h3 th:text="#{password.check_title}">Qupıa sózdiń qaýipsizdigin tekserý</h3>
+            <input type="text" id="passwordInput" required>
+            <button onclick="checkPassword()" th:text="#{password.button_check}">Teksery</button>
+            <p id="passwordStrength" class="result"></p>
+
+            <!-- Генерация пароля -->
+            <h3 th:text="#{password.generate_title}">Jańa qupıa sóz jasańyz</h3>
+            <input type="text" id="generatedPassword" readonly>
+            <button onclick="generateMemorablePassword()" th:text="#{password.generate_button}">Generate!</button>
+        </div>
+    </section>
+</div>
+</div>
+
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-logo">
+            <h2 th:text="#{footer.title}">SaqCyber</h2>
+            <p th:text="#{footer.description}">bizben birge qauipsiz bol.</p>
+        </div>
+
+        <div class="footer-links">
+            <h3 th:text="#{footer.contact_title}">Baılanys</h3>
+            <ul>
+                <li><a href="#" th:text="#{footer.contact_main}">Basty bet</a></li>
+                <li><a href="#" th:text="#{footer.contact_services}">Qyzmetter</a></li>
+                <li><a href="#" th:text="#{footer.contact_contact}">Baılanys</a></li>
+                <li><a href="#" th:text="#{footer.contact_useful}">Paidaly</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-contact">
+            <h3 th:text="#{footer.contact}">Bizben baılanys</h3>
+            <p>Email: info@qupia.kz</p>
+            <p>Telefon: +7 (777) 123-4567</p>
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p th:text="#{footer.copyright}">&copy; 2025 SaqCyber. Kaisar Aiym.</p>
+    </div>
+</footer>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+<script>
+    $(".custom-carousel").owlCarousel({
+        autoWidth: true,
+        loop: true
+    });
+    $(document).ready(function () {
+        $(".custom-carousel .item").click(function () {
+        $(".custom-carousel .item").not($(this)).removeClass("active");
+        $(this).toggleClass("active");
+    });
+});
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.2,
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                setTimeout(() => { // Добавил небольшую задержку перед появлением
+                    entry.target.classList.add("visible");
+                }, 150);
+            } else {
+                entry.target.classList.remove("visible");
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll(".chatbot-section").forEach(section => {
+        section.classList.add("hidden");
+        observer.observe(section);
+    });
+});
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.2,
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+            } else {
+                entry.target.classList.remove("visible"); // Чтобы анимация срабатывала снова
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll(".home, .chatbot-section").forEach(section => {
+        section.classList.add("hidden");
+        observer.observe(section);
+    });
+
+    // Отдельный Observer для картинки
+    const imgObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("image-visible");
+            } else {
+                entry.target.classList.remove("image-visible");
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll(".image-container").forEach(image => {
+        imgObserver.observe(image);
+    });
+});
+
+
+
+
+
+
+
+
+function checkPassword() {
+    let password = document.getElementById("passwordInput").value;
+    let result = document.getElementById("passwordStrength");
+
+    let lang = document.documentElement.lang || "qz"; // Определяем язык (по умолчанию русский)
+
+    const translations = {
+        kz: {
+            strong: "Күшті құпия сөз!",
+            medium: "Орташа деңгей",
+            weak: "Әлсіз құпия сөз!"
+        },
+        qz: {
+            strong: "Kúshti qupıa sóz!",
+            medium: "Orta deñgeý",
+            weak: "Álsiz qupıa sóz!"
+        },
+        ru: {
+            strong: "Сильный пароль!",
+            medium: "Средний уровень",
+            weak: "Слабый пароль!"
+        },
+        en: {
+            strong: "Strong password!",
+            medium: "Medium level",
+            weak: "Weak password!"
+        }
+    };
+
+    let t = translations[lang] || translations["qz"]; // Если язык не найден, используем русский
+
+    if (password.length >= 12 && /[A-Z]/.test(password) && /\d/.test(password) && /\W/.test(password)) {
+        result.textContent = t.strong;
+        result.className = "result strong";
+    } else if (password.length >= 8 && /[A-Z]/.test(password) && /\d/.test(password)) {
+        result.textContent = t.medium;
+        result.className = "result medium";
+    } else {
+        result.textContent = t.weak;
+        result.className = "result weak";
+    }
+}
+
+
+    function generateMemorablePassword() {
+        const words = ["Apple", "Robot", "Sun", "Blue", "Jump", "Green", "Fire", "Cloud", "Star", "Moon"];
+        const symbols = "!@#$%^&*";
+
+        const randomWord1 = words[Math.floor(Math.random() * words.length)];
+        const randomWord2 = words[Math.floor(Math.random() * words.length)];
+        const randomNumber = Math.floor(Math.random() * 90) + 10; // Двузначное число
+        const randomSymbol = symbols[Math.floor(Math.random() * symbols.length)]; // Один спецсимвол
+
+        const password = `${randomWord1}${randomNumber}${randomSymbol}${randomWord2}`;
+        document.getElementById("generatedPassword").value = password;
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profıl</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e293b;
+            --primary-light: #3b82f6;
+            --secondary: #64748b;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--gray-100);
+            color: var(--gray-800);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: var(--light);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+        }
+
+
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            transition: all 0.2s;
+            position: relative;
+            font-size: 1.2rem;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-dark);
+        }
+
+        .nav-link.active {
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-light);
+            border-radius: 2px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Language Selector */
+        .lang-selector {
+            position: relative;
+            margin-left: 1rem;
+        }
+
+        .lang-btn {
+            background: var(--primary-dark);
+            color: var(--light);
+            border: none;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .lang-btn:hover {
+            background: var(--gray-600);
+        }
+
+        .lang-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: var(--gray-800);
+            border-radius: 0.5rem;
+            width: 150px;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .lang-option {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            color: var(--gray-300);
+        }
+
+        .lang-option:hover {
+            background: var(--gray-700);
+            color: var(--light);
+        }
+
+        .lang-selector:hover .lang-dropdown {
+            display: block;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .profile-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        .profile-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .profile-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 1.5rem;
+        }
+
+        .user-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            margin-bottom: 0.25rem;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .stats-container {
+            padding: 2rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .stats-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 1.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .test-history {
+            padding: 2rem;
+        }
+
+        .history-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 1.5rem;
+        }
+
+        .no-tests {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .no-tests p {
+            color: var(--gray-500);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .results-table th {
+            background-color: var(--gray-100);
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 2px solid var(--gray-200);
+            color: var(--gray-700);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .results-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray-200);
+            vertical-align: middle;
+        }
+
+        .results-table tr:hover {
+            background-color: var(--gray-50);
+        }
+
+        .test-img {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            border: 1px solid var(--gray-200);
+        }
+
+        .correct {
+            color: var(--success);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .incorrect {
+            color: var(--error);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .date-cell {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-center {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: var(--gray-200);
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            height: 0.75rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(to right, var(--primary-light), var(--primary));
+            height: 100%;
+            border-radius: 0.5rem;
+            transition: width 0.5s ease-in-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                height: auto;
+                padding: 1rem 0;
+                flex-direction: column;
+                align-items: flex-start;
+                position: relative;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                right: 1.5rem;
+                top: 1.5rem;
+                z-index: 101;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                align-items: flex-start;
+                width: 100%;
+                gap: 0.5rem;
+                display: none;
+                margin-top: 1rem;
+                background-color: var(--light);
+                padding: 1rem 0;
+                border-radius: 0.5rem;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-link {
+                width: 100%;
+                padding: 0.75rem 0;
+                font-size: 1.1rem;
+            }
+
+            .lang-selector {
+                margin: 1rem 0 0 0;
+                width: 100%;
+            }
+
+            .lang-btn {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .profile-container {
+                border-radius: 0.75rem;
+                margin: 1rem;
+            }
+
+            .profile-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .user-info,
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .profile-header,
+            .stats-container,
+            .test-history {
+                padding: 1.5rem;
+            }
+
+            /* Responsive table */
+            .results-table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+                margin-bottom: 1rem;
+            }
+
+            .results-table th,
+            .results-table td {
+                padding: 0.75rem;
+            }
+
+            .test-img {
+                width: 60px;
+                height: 45px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .profile-container {
+                margin: 1rem 0.5rem;
+                border-radius: 0.5rem;
+            }
+
+            .profile-header,
+            .stats-container,
+            .test-history {
+                padding: 1rem;
+            }
+
+            .profile-header h1 {
+                font-size: 1.25rem;
+                margin-bottom: 1rem;
+            }
+
+            .history-title,
+            .stats-title {
+                font-size: 1.1rem;
+                margin-bottom: 1rem;
+            }
+
+            .info-item {
+                margin-bottom: 0.5rem;
+            }
+
+            .btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stat-box {
+                padding: 1.25rem;
+            }
+
+            .stat-value {
+                font-size: 2rem;
+            }
+
+            .results-table th {
+                font-size: 0.8rem;
+            }
+
+            .date-cell {
+                font-size: 0.8rem;
+            }
+
+            .correct,
+            .incorrect {
+                font-size: 0.9rem;
+            }
+
+            .no-tests p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .profile-header h1 {
+                font-size: 1.1rem;
+            }
+
+            .nav-link {
+                font-size: 1rem;
+            }
+
+            .test-img {
+                width: 50px;
+                height: 40px;
+            }
+
+            .results-table th,
+            .results-table td {
+                padding: 0.6rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-link.active::after {
+                width: 30%;
+                left: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-link,
+            .btn,
+            .lang-option {
+                padding: 0.75rem;
+                min-height: 44px;
+            }
+
+            .mobile-menu-btn {
+                min-width: 44px;
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-container">
+
+        <button class="mobile-menu-btn" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav class="nav-menu" id="navMenu">
+            <a href="/welcome" class="nav-link" data-lang="home">Basty bet</a>
+            <a href="/profile" class="nav-link active" data-lang="profile">Profıl</a>
+            <a href="/fraud-test-page" class="nav-link" data-lang="tests">Test</a>
+            <a href="/logout" class="nav-link" data-lang="logout">Shyǵý</a>
+            <div class="lang-selector">
+                <button class="lang-btn">
+                    <div>
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="lang-dropdown">
+                    <div class="lang-option" data-lang="ru">
+                        <span>Русский</span>
+                    </div>
+                    <div class="lang-option" data-lang="en">
+                        <span>English</span>
+                    </div>
+                    <div class="lang-option" data-lang="kk">
+                        <span>Қазақша</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<div class="main-content">
+    <div class="container">
+        <div class="profile-container">
+            <div class="profile-header">
+                <h1 data-lang="profileTitle">Paıdalanýshy profıli</h1>
+                <div class="user-info">
+                    <div class="info-item">
+                        <span class="info-label" data-lang="username">Paıdalanýshy aty:</span>
+                        <span class="info-value" th:text="${user.login}">username</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label" data-lang="email">Email:</span>
+                        <span class="info-value" th:text="${user.email}">email@example.com</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="test-history">
+                <h2 class="history-title" data-lang="historyTitle">Ótken test tarıhy</h2>
+
+                <div th:if="${testResults.isEmpty()}" class="no-tests">
+                    <p data-lang="noTests">Ótken test tabylmady</p>
+                    <a href="/fraud-test-page" class="btn">
+                        <i class="fas fa-file-alt"></i>
+                        <span data-lang="takeTest">Test ótý</span>
+                    </a>
+                </div>
+
+                <table class="results-table" th:if="${!testResults.isEmpty()}">
+                    <thead>
+                    <tr>
+                        <th data-lang="imageTitle">Sýret</th>
+                        <th data-lang="dateTitle">Kúni</th>
+                        <th data-lang="answerTitle">Jaýabyńyz</th>
+                        <th data-lang="resultTitle">Nátıjesi</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="result : ${testResults}">
+                        <td>
+                            <img th:src="${result.test.imageUrl}" alt="Тест" class="test-img">
+                        </td>
+                        <td class="date-cell" th:text="${#temporals.format(result.attemptTime, 'dd.MM.yyyy HH:mm')}">01.01.2023</td>
+                        <td th:text="${result.userAnswer ? '✅' : '❌'}">Ответ</td>
+                        <td th:class="${result.isCorrect ? 'correct' : 'incorrect'}">
+                                    <span th:if="${result.isCorrect}">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span data-lang="correct">Правильно</span>
+                                    </span>
+                            <span th:if="${!result.isCorrect}">
+                                        <i class="fas fa-times-circle"></i>
+                                        <span data-lang="incorrect">Неправильно</span>
+                                    </span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <div class="btn-center">
+                    <a href="/fraud-test-page" class="btn">
+                        <i class="fas fa-redo"></i>
+                        <span data-lang="takeTest">Qaıtadan ótý</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        const icon = menuToggle.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+
+    // Language selector functionality
+    const translations = {
+        'ru': {
+            'home': 'Главная',
+            'profile': 'Профиль',
+            'tests': 'Тест',
+            'trainings': 'Обучение',
+            'about': 'О нас',
+            'profileTitle': 'Профиль пользователя',
+            'username': 'Имя пользователя:',
+            'email': 'Email:',
+            'joined': 'Дата регистрации:',
+            'editProfile': 'Редактировать профиль',
+            'logout': 'Выйти',
+            'statsTitle': 'Ваша статистика по тестам',
+            'totalTests': 'Всего пройдено тестов',
+            'correctAnswers': 'Правильных ответов',
+            'percentage': 'Процент правильных ответов',
+            'historyTitle': 'История ваших тестов',
+            'takeTest': 'Пройти тест',
+            'imageTitle': 'Изображение',
+            'dateTitle': 'Дата',
+            'answerTitle': 'Ваш ответ',
+            'resultTitle': 'Результат',
+            'fraudAnswer': 'Мошенники',
+            'notFraudAnswer': 'Не мошенники',
+            'correct': 'Правильно',
+            'incorrect': 'Неправильно',
+            'noTests': 'У вас пока нет пройденных тестов',
+            'rights': 'Все права защищены.'
+        },
+        'en': {
+            'home': 'Home',
+            'profile': 'Profile',
+            'tests': 'Test',
+            'trainings': 'Training',
+            'about': 'About Us',
+            'profileTitle': 'User Profile',
+            'username': 'Username:',
+            'email': 'Email:',
+            'joined': 'Registration date:',
+            'editProfile': 'Edit Profile',
+            'logout': 'Log Out',
+            'statsTitle': 'Your Test Statistics',
+            'totalTests': 'Total Tests Taken',
+            'correctAnswers': 'Correct Answers',
+            'percentage': 'Percentage of Correct Answers',
+            'historyTitle': 'Your Test History',
+            'takeTest': 'Take a Test',
+            'imageTitle': 'Image',
+            'dateTitle': 'Date',
+            'answerTitle': 'Your Answer',
+            'resultTitle': 'Result',
+            'fraudAnswer': 'Fraud',
+            'notFraudAnswer': 'Not Fraud',
+            'correct': 'Correct',
+            'incorrect': 'Incorrect',
+            'noTests': 'You have no tests taken yet',
+            'rights': 'All rights reserved.'
+        },
+        'kk': {
+            'home': 'Басты бет',
+            'profile': 'Профиль',
+            'tests': 'Тест',
+            'trainings': 'Оқыту',
+            'about': 'Біз туралы',
+            'profileTitle': 'Пайдаланушы профилі',
+            'username': 'Пайдаланушы аты:',
+            'email': 'Email:',
+            'joined': 'Тіркелу күні:',
+            'editProfile': 'Профильді өңдеу',
+            'logout': 'Шығу',
+            'statsTitle': 'Сіздің тест бойынша статистикаңыз',
+            'totalTests': 'Барлық өткен тесттер',
+            'correctAnswers': 'Дұрыс жауаптар',
+            'percentage': 'Дұрыс жауаптар пайызы',
+            'historyTitle': 'Сіздің тесттер тарихыңыз',
+            'takeTest': 'Тест тапсыру',
+            'imageTitle': 'Сурет',
+            'dateTitle': 'Күні',
+            'answerTitle': 'Сіздің жауабыңыз',
+            'resultTitle': 'Нәтиже',
+            'fraudAnswer': 'Алаяқтар',
+            'notFraudAnswer': 'Алаяқтар емес',
+            'correct': 'Дұрыс',
+            'incorrect': 'Қате',
+            'noTests': 'Сіз әлі тест тапсырған жоқсыз',
+            'rights': 'Барлық құқықтар қорғалған.'
+        }
+    };
+
+    const langOptions = document.querySelectorAll('.lang-option');
+    const currentLangDisplay = document.getElementById('currentLang');
+
+    // Update page content based on selected language
+    function updateLanguage(lang) {
+        const elements = document.querySelectorAll('[data-lang]');
+
+        elements.forEach(el => {
+            const key = el.getAttribute('data-lang');
+            if (translations[lang] && translations[lang][key]) {
+                el.textContent = translations[lang][key];
+            }
+        });
+
+        currentLangDisplay.textContent = lang === 'ru' ? 'Русский' : lang === 'en' ? 'English' : 'Қазақша';
+        document.documentElement.lang = lang;
+    }
+
+    langOptions.forEach(option => {
+        option.addEventListener('click', () => {
+            const lang = option.getAttribute('data-lang');
+            updateLanguage(lang);
+        });
+    });
+</script>
+</body>
+</html>

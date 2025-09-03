@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #f4f7fa;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Адаптивный заголовок */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 22px;
+                margin-bottom: 15px;
+            }
+        }
+
+        .nav-button {
+            background-color: #3f51b5;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-button:hover {
+            background-color: #303f9f;
+        }
+
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        @media (max-width: 640px) {
+            .test-container {
+                padding: 20px 15px;
+                border-radius: 12px;
+            }
+        }
+
+        .test-container img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 640px) {
+            .test-container img {
+                height: 300px;
+                margin-bottom: 15px;
+                border-radius: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .test-container img {
+                height: 250px;
+            }
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        /* Адаптивные кнопки ответов */
+        @media (max-width: 480px) {
+            .button-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+
+        .button-container button {
+            padding: 14px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        @media (max-width: 640px) {
+            .button-container button {
+                padding: 12px 16px;
+                font-size: 15px;
+            }
+        }
+
+        .answer-true {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .answer-true:hover {
+            background-color: #45a049;
+        }
+
+        .answer-false {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .answer-false:hover {
+            background-color: #d32f2f;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .nav-container button {
+            background-color: #2196f3;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        @media (max-width: 480px) {
+            .nav-container button {
+                padding: 10px 15px;
+                font-size: 13px;
+            }
+        }
+
+        .nav-container button:hover {
+            background-color: #1976d2;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        #explanation {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        /* Адаптивный текст результата */
+        @media (max-width: 480px) {
+            #result {
+                font-size: 16px;
+                margin-top: 15px;
+            }
+
+            #explanation {
+                font-size: 14px;
+            }
+        }
+
+        #language-selection {
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        #language-selection button {
+            margin: 10px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            background-color: #1976d2;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        /* Адаптивные кнопки выбора языка */
+        @media (max-width: 640px) {
+            #language-selection button {
+                padding: 10px 20px;
+                font-size: 15px;
+                margin: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #language-selection button {
+                padding: 10px 15px;
+                font-size: 14px;
+                margin: 5px;
+                min-width: 100px;
+            }
+        }
+
+        #language-selection button:hover {
+            background-color: #0d47a1;
+        }
+
+        .bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            opacity: 0.3;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            width: 100%;
+            max-width: 600px;
+            justify-content: space-between;
+        }
+
+        /* Адаптивные нижние кнопки навигации */
+        @media (max-width: 480px) {
+            .footer-nav {
+                gap: 10px;
+            }
+
+            .footer-nav a {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+<img src="images/technology.jpeg" alt="" class="bg">
+
+
+<div id="language-selection">
+    <h1>Выберите язык / Тілді таңдаңыз / Choose a language</h1>
+    <button onclick="selectLanguage('ru')">Русский</button>
+    <button onclick="selectLanguage('kz')">Қазақша</button>
+    <button onclick="selectLanguage('en')">English</button>
+</div>
+
+<div class="test-container" style="display:none;">
+    <img id="fraud-image" src="" alt="Загрузка...">
+    <div class="button-container">
+        <button class="answer-true" onclick="submitAnswer(true)" id="btn-true"></button>
+        <button class="answer-false" onclick="submitAnswer(false)" id="btn-false"></button>
+    </div>
+    <div class="nav-container">
+        <button onclick="prevTest()">⏮️ <span id="btn-prev-text"></span></button>
+        <button onclick="nextTest()"><span id="btn-next-text"></span> ⏭️</button>
+    </div>
+    <p id="result"></p>
+    <p id="explanation"></p>
+</div>
+
+<!-- Нижняя навигация -->
+<div class="footer-nav" id="bottom-nav-buttons" style="display:none;">
+    <a href="/welcome" class="nav-button" id="home-button-bottom">Главная</a>
+    <a href="/profile" class="nav-button" id="profile-button-bottom">Профиль</a>
+</div>
+
+<script>
+    let currentIndex = 0;
+    let tests = [];
+    let language = "ru";
+
+    const translations = {
+        ru: {
+            true: "Мошенники",
+            false: "Не мошенники",
+            prev: "Назад",
+            next: "Вперёд",
+            correct: "✅ Правильно!",
+            incorrect: "❌ Неправильно!",
+            home: "Главная",
+            profile: "Профиль"
+        },
+        kz: {
+            true: "Алаяқтар",
+            false: "Алаяқтар емес",
+            prev: "Артқа",
+            next: "Алға",
+            correct: "✅ Дұрыс!",
+            incorrect: "❌ Дұрыс емес!",
+            home: "Басты бет",
+            profile: "Профиль"
+        },
+        en: {
+            true: "Fraudsters",
+            false: "Not fraudsters",
+            prev: "Back",
+            next: "Next",
+            correct: "✅ Correct!",
+            incorrect: "❌ Incorrect!",
+            home: "Home",
+            profile: "Profile"
+        }
+    };
+
+    function selectLanguage(lang) {
+        language = lang;
+        document.getElementById("language-selection").style.display = "none";
+        document.querySelector(".test-container").style.display = "block";
+        document.getElementById("bottom-nav-buttons").style.display = "flex";
+
+        document.getElementById('btn-true').innerText = translations[lang].true;
+        document.getElementById('btn-false').innerText = translations[lang].false;
+        document.getElementById('btn-prev-text').innerText = translations[lang].prev;
+        document.getElementById('btn-next-text').innerText = translations[lang].next;
+
+        document.getElementById('home-button-bottom').innerText = translations[lang].home;
+        document.getElementById('profile-button-bottom').innerText = translations[lang].profile;
+        
+        loadTest();
+    }
+
+    async function loadTest() {
+        let response = await fetch('/fraud-test/all');
+        tests = await response.json();
+        if (tests.length > 0) {
+            showTest(currentIndex);
+        }
+    }
+
+    function showTest(index) {
+        const test = tests[index];
+        currentTestId = test.id;
+        document.getElementById('fraud-image').src = test.imageUrl;
+        document.getElementById('result').innerText = "";
+        document.getElementById('explanation').innerText = "";
+    }
+
+    async function submitAnswer(answer) {
+        let response = await fetch(`/fraud-test/check?id=${currentTestId}&answer=${answer}&lang=${language}`, {
+            method: 'POST'
+        });
+        let data = await response.json();
+
+        document.getElementById('result').innerText = data.correct === "true"
+            ? translations[language].correct : translations[language].incorrect;
+        document.getElementById('explanation').innerText = data.explanation;
+    }
+
+    function nextTest() {
+        if (currentIndex < tests.length - 1) {
+            currentIndex++;
+            showTest(currentIndex);
+        }
+    }
+
+    function prevTest() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            showTest(currentIndex);
+        }
+    }
+</script>
+</body>
+</html>

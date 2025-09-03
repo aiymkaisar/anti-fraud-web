@@ -1,0 +1,388 @@
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            display: flex;
+            width: 80%;
+            margin-top: 80px;
+            gap: 20px;
+        }
+
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 30%;
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 20px;
+        }
+.chat-container {
+    width: 70%;
+    background: #fff;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden; /* Обрезает лишнее, чтобы скролл работал правильно */
+}
+
+#chat {
+    flex-grow: 1; /* Чат занимает все доступное пространство */
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.message {
+    max-width: 70%;
+    padding: 10px 15px;
+    border-radius: 15px;
+    margin: 8px 0; /* Добавляем отступ сверху и снизу */
+    font-size: 14px;
+    word-wrap: break-word;
+}
+
+.bot {
+    background: #e9ecef;
+    align-self: flex-start;
+}
+
+.user {
+    background: #007bff;
+    color: white;
+    align-self: flex-end;
+}
+
+        button {
+            background: #ffffff;
+            color: #002366;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #e9ecef;
+        }
+/* Контейнер для ввода */
+.input-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+/* Поле ввода */
+.input-container input {
+    flex-grow: 1;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    background: #fff;
+    font-size: 14px;
+    margin-right: 10px;
+    transition: border-color 0.3s ease;
+}
+
+.input-container input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+/* Кнопка */
+.input-container button {
+    padding: 6px 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 25px;
+    font-size: 14px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.input-container button:hover {
+    background: #0056b3;
+    transform: scale(1.05);
+}
+
+.input-container button:active {
+    transform: scale(1);
+}
+
+
+/* Стили для мобильных устройств с шириной экрана до 768px */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        margin-top: 9px;
+    }
+
+    .buttons-container {
+        width: 100%;
+        max-width: 600px;
+        background-color: #002366;
+        border-radius: 20px;
+        overflow-y: auto;
+        max-height: 200px;
+    }
+
+    .chat-container {
+        width: 100%;
+        height: 60vh;
+        max-width: 800px;
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding: 10px;
+        border-radius: 10px;
+        background-color: #fff;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    #chat {
+        width: 100%;
+        flex-grow: 1;
+        overflow-y: auto;
+        padding: 10px;
+        margin-bottom: 10px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .message {
+        max-width: 70%;
+        padding: 10px 15px;
+        border-radius: 15px;
+        margin: 8px 0;
+        font-size: 14px;
+        word-wrap: break-word;
+    }
+
+    .bot {
+        background: #e9ecef;
+        align-self: flex-start;
+    }
+
+    .user {
+        background: #007bff;
+        color: white;
+        align-self: flex-end;
+    }
+
+    .input-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .input-container input {
+        flex-grow: 1;
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 25px;
+        background: #fff;
+        font-size: 14px;
+        margin-right: 10px;
+    }
+
+    .input-container button {
+        padding: 6px 10px;
+        background: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 25px;
+        font-size: 14px;
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .input-container button:hover {
+        background: #0056b3;
+        transform: scale(1.05);
+    }
+}
+
+/* Стили для мобильных устройств с шириной экрана до 480px */
+@media (max-width: 480px) {
+    .container {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        margin-top: 9px;
+    }
+
+    .buttons-container {
+        max-width: 400px;
+        background-color: #002366;
+        border-radius: 20px;
+        overflow-y: auto;
+        max-height: 150px;
+    }
+
+    .chat-container {
+        width: 100%;
+        height: 70vh;
+        max-width: 600px;
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding: 10px;
+        border-radius: 10px;
+        background-color: #fff;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    #chat {
+        width: 100%;
+        flex-grow: 1;
+        overflow-y: auto;
+        padding: 10px;
+        margin-bottom: 10px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .message {
+        max-width: 70%;
+        padding: 10px 15px;
+        border-radius: 15px;
+        margin: 8px 0;
+        font-size: 12px;
+    }
+
+    .input-container input {
+        font-size: 12px;
+    }
+
+    .input-container button {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+    .contact-form {
+        max-width: 400px;
+        background-color: #f2f2f2;
+        padding: 20px;
+        margin: 10px auto;
+        border-radius: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        font-family: 'Segoe UI', sans-serif;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .contact-form .form-group,
+    .contact-form .form-group-right {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .contact-form label {
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 3px;
+    }
+
+    .contact-form input[type="text"],
+    .contact-form input[type="date"],
+    .contact-form textarea {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 12px;
+        font-size: 14px;
+        background-color: #fff;
+        resize: none;
+        transition: border 0.3s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+        border-color: #007bff;
+        outline: none;
+    }
+
+    .contact-form textarea {
+        height: 80px;
+    }
+
+    .contact-form .btn {
+        padding: 10px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background-color 0.3s;
+    }
+
+    .contact-form .btn:hover {
+        background-color: #0056b3;
+    }
+    .bot-message form.contact-form {
+        background-color: #f2f2f2;
+        padding: 12px;
+        border-radius: 18px;
+        max-width: 320px;
+        font-size: 14px;
+        margin: 8px 0;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .bot-message {
+        display: flex;
+        justify-content: flex-start;
+        margin-left: 10px;
+    }
+
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+

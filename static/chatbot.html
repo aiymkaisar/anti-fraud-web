@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чат-бот</title>
+    <link rel="stylesheet" href="css/chatbot.css">
+
+</head>
+<body>
+
+
+<div class="container">
+    <div class="buttons-container" id="buttons-container"></div>
+    <div class="chat-container">
+        <div id="chat">
+
+        </div>
+        <div class="input-container">
+            <input type="text" id="inputField" placeholder="Введите ссылку или номер телефона">
+            <button onclick="sendMessage()">⬆</button>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<script>
+    const translations = {
+        ru: {
+            inputField: "Введите ссылку или номер телефона",
+            selectedLanguage:"Выберите язык:",
+            selectCategory: "Выберите категорию:",
+            selectQuestion: "Выберите вопрос:",
+            back: "Назад",
+            checkPhone: "Проверить номер",
+            enterLink: "Введите ссылку",
+            enterPhone: "Введите номер телефона",
+            websiteSafe: "✅ Сайт безопасен.",
+            websiteUnsafe: "⚠️ Внимание! Сайт небезопасен!",
+            error: "Ошибка при проверке ссылки.",
+            form_link_label: "Ссылка или номер",
+            form_link_placeholder: "Введите ссылку или номер",
+            form_date_label: "Дата",
+            form_message_label: "Признаки мошенничества",
+            form_message_placeholder: "Опишите признаки мошенничества",
+            form_submit: "Отправить",
+            form_success: "✅ Ваш ответ принят",
+            form_error: "❌ Ошибка при отправке формы"
+        },
+        kz: {
+            inputField: "Сілтеме немесе телефон нөмірін енгізіңіз",
+            selectedLanguage:"Тілді таңдаңыз:",
+            selectCategory: "Санатты таңдаңыз:",
+            selectQuestion: "Сұрақты таңдаңыз:",
+            back: "Кері",
+            checkPhone: "Нөмірді тексеру",
+            enterLink: "Сілтемені енгізіңіз",
+            enterPhone: "Телефон нөмірін енгізіңіз",
+            websiteSafe: "✅ Сайт қауіпсіз.",
+            websiteUnsafe: "⚠️ Назар аударыңыз! Сайт қауіпсіз емес!",
+            error: "Сілтемені тексеру қатесі.",
+            form_link_label: "Сілтеме немесе нөмір",
+            form_link_placeholder: "Сілтемені немесе нөмірді енгізіңіз",
+            form_date_label: "Күні",
+            form_message_label: "Алаяқтық белгілері",
+            form_message_placeholder: "Алаяқтық белгілерін сипаттаңыз",
+            form_submit: "Жіберу",
+            form_success: "✅ Жауап қабылданды",
+            form_error: "❌ Форма жіберілгенде қате пайда болды"
+        },
+        en: {
+            inputField: "Enter a link or phone number",
+            selectedLanguage:"Select a language:",
+            selectCategory: "Select a category:",
+            selectQuestion: "Select a question:",
+            back: "Back",
+            checkPhone: "Check phone number",
+            enterLink: "Enter link",
+            enterPhone: "Enter phone number",
+            websiteSafe: "✅ Website is safe.",
+            websiteUnsafe: "⚠️ Warning! Website is unsafe!",
+            error: "Error checking the link.",
+            form_link_label: "Link or phone number",
+            form_link_placeholder: "Enter link or phone number",
+            form_date_label: "Date",
+            form_message_label: "Fraud signs",
+            form_message_placeholder: "Describe fraud signs",
+            form_submit: "Submit",
+            form_success: "✅ Your response has been received",
+            form_error: "❌ Error while submitting the form"
+        }
+    };
+
+
+
+    let selectedLanguage = "kz";
+    let isLanguageSelected = false;
+
+
+    document.addEventListener("DOMContentLoaded", function() {
+        loadLanguages();
+        updateText();
+    });
+
+    function updateText() {
+        const inputField = document.getElementById("inputField");
+        const enterLinkElement = document.getElementById("enterLink");
+        const phoneNumberElement = document.getElementById("phoneNumber");
+        const button = document.querySelector("button[onclick='checkPhoneNumber()']");
+
+        if (inputField) {
+            inputField.placeholder = translations[selectedLanguage].inputField;
+        }
+
+        if (enterLinkElement) {
+            enterLinkElement.placeholder = translations[selectedLanguage].enterLink;
+        }
+
+        if (phoneNumberElement) {
+            phoneNumberElement.placeholder = translations[selectedLanguage].enterPhone;
+        }
+
+        if (button) {
+            button.textContent = translations[selectedLanguage].checkPhone;
+        }
+    }
+
+    function loadLanguages() {
+        let buttonsContainer = document.getElementById("buttons-container");
+        buttonsContainer.innerHTML = "";
+
+
+        if (!isLanguageSelected) {
+            appendMessage("Тілді таңдаңыз:", "bot");
+        }
+
+        ["ru", "kz", "en"].forEach(lang => {
+            let button = document.createElement("button");
+            button.textContent = lang.toUpperCase();
+            button.onclick = () => {
+                selectedLanguage = lang;
+                appendMessage(`${lang.toUpperCase()}`, "user");
+                loadCategories();
+                updateText();
+            };
+            buttonsContainer.appendChild(button);
+        });
+
+    }
+
+function appendMessage(textKey, sender = "bot") {
+    let chat = document.getElementById("chat");
+    let message = document.createElement("div");
+    message.className = `message ${sender}`;
+
+    message.textContent = translations[selectedLanguage][textKey] || textKey;
+    chat.appendChild(message);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function loadCategories() {
+    fetch("/categories")
+    .then(response => response.json())
+    .then(categories => {
+        let buttonsContainer = document.getElementById("buttons-container");
+        buttonsContainer.innerHTML = "";
+
+        appendMessage(translations[selectedLanguage].selectCategory, "bot");
+
+        categories.forEach(category => {
+            let button = document.createElement("button");
+            let categoryKey = "category" + selectedLanguage.charAt(0).toUpperCase() + selectedLanguage.slice(1);
+            button.textContent = category[categoryKey] || translations[selectedLanguage].selectCategory;
+            button.onclick = () => {
+                selectedCategory = category.id;
+                appendMessage(`${button.textContent}`, "user");
+                loadQuestions();
+            };
+            buttonsContainer.appendChild(button);
+        });
+
+        let backButton = document.createElement("button");
+        backButton.textContent = translations[selectedLanguage].back;
+        backButton.onclick = loadLanguages;
+        buttonsContainer.appendChild(backButton);
+    })
+    .catch(error => console.error("Санаттарды жүктеуде қате туындады!:", error));
+}
+
+function loadQuestions() {
+    fetch("/categories")
+    .then(response => response.json())
+    .then(categories => {
+        let buttonsContainer = document.getElementById("buttons-container");
+        buttonsContainer.innerHTML = "";
+
+        // Используем ключ 'selectQuestion' для перевода текста
+        appendMessage("selectQuestion", "bot");
+
+        let category = categories.find(cat => cat.id === selectedCategory);
+        if (category && category.questions) {
+            category.questions.forEach(question => {
+                let button = document.createElement("button");
+                let questionKey = "question" + selectedLanguage.charAt(0).toUpperCase() + selectedLanguage.slice(1);
+                button.textContent = question[questionKey] || translations[selectedLanguage].selectQuestion;
+                button.onclick = () => {
+                    appendMessage(`${button.textContent}`, "user");
+                    getAnswer(question.id);
+                };
+                buttonsContainer.appendChild(button);
+            });
+        }
+
+        let backButton = document.createElement("button");
+        backButton.textContent = translations[selectedLanguage].back;
+        backButton.onclick = loadCategories; // Возвращаемся к выбору категории
+        buttonsContainer.appendChild(backButton);
+    })
+    .catch(error => console.error("Сұрақтарды жүктеуде қате туындады!:", error));
+}
+
+function getAnswer(questionId) {
+    fetch(`/answer?questionId=${questionId}&language=${selectedLanguage}`)
+    .then(response => response.json())
+    .then(data => {
+        // Используем ключ 'answer' для перевода текста
+        appendMessage(`${data.answer}`, "bot");
+
+    })
+    .catch(error => console.error("Жауапты жүктеуде қате туындады!:", error));
+}
+
+
+
+
+
+
+
+
+
+function sendMessage() {
+    let input = document.getElementById("inputField").value.trim();
+    if (!input) return;
+
+    appendMessage(input, "user");
+    document.getElementById("inputField").value = "";
+
+    if (isValidURL(input)) {
+        checkUrl(input);
+    } else if (isValidPhoneNumber(input)) {
+        checkPhoneNumber(input);
+    } else {
+        const msg = {
+            kz: "❌ Деректер пішімі дұрыс емес.",
+            en: "❌ Invalid input format.",
+            ru: "❌ Неверный формат ввода."
+        };
+        appendMessage(msg[selectedLanguage], "bot");
+    }
+}
+
+function isValidURL(url) {
+    try {
+        new URL(url);
+        return true;
+    } catch (_) {
+        return false;
+    }
+}
+
+function isValidPhoneNumber(phone) {
+    const phoneRegex = /^[+]?(\d{1,4})?[-.\s]?(\(?\d{1,3}\)?[-.\s]?)?[\d-.\s]{7,}$/;
+    return phoneRegex.test(phone);
+}
+
+function checkUrl(url) {
+    const lang = selectedLanguage;
+
+    if (!isValidURL(url)) {
+        const msg = {
+            kz: "❌ Жарамды сілтеме енгізіңіз.",
+            en: "❌ Please enter a valid URL.",
+            ru: "❌ Введите корректную ссылку."
+        };
+        appendMessage(msg[lang], "bot");
+        return;
+    }
+
+    fetch("/api/check-url", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: url, lang: lang })
+    })
+    .then(response => response.text())
+    .then(message => {
+        appendMessage(message, "bot");
+        if (message.includes("⚠️")) {
+            showWarningFormInChat();
+        }
+    })
+    .catch(error => {
+        const errMsg = {
+            kz: "❌ Сілтемені тексеру кезінде қате.",
+            en: "❌ Error while checking the link.",
+            ru: "❌ Ошибка при проверке ссылки."
+        };
+        appendMessage(errMsg[lang], "bot");
+        console.error(error);
+    });
+}
+
+function checkPhoneNumber(phoneNumber) {
+    fetch(`/api/check-phone?number=${phoneNumber}&lang=${selectedLanguage}`)
+        .then(response => response.text())
+        .then(data => {
+            appendMessage(data, "bot");
+        if (data.includes("⚠️")) {
+            showWarningFormInChat();
+        }
+        })
+        .catch(error => {
+            const errMsg = {
+                kz: "❌ Нөмірді тексеру кезінде қате.",
+                en: "❌ Error while checking the phone number.",
+                ru: "❌ Ошибка при проверке номера."
+            };
+        appendMessage(errMsg[lang], "bot");
+        console.error(error);
+        });
+
+}
+
+function showWarningFormInChat() {
+    const chat = document.getElementById("chat");
+    const t = translations[selectedLanguage]; // сокращаем доступ к переводу
+
+    const formHtml = `
+        <form class="contact-form" action="/admin/submitMessage" method="POST" id="warningForm">
+            <div class="form-group">
+                <label for="link">${t.form_link_label}</label>
+                <input type="text" id="link" name="text" placeholder="${t.form_link_placeholder}" required>
+            </div>
+            <div class="form-group">
+                <label for="date">${t.form_date_label}</label>
+                <input id="date" type="date" name="date" required>
+            </div>
+            <div class="form-group-right">
+                <label for="message">${t.form_message_label}</label>
+                <textarea id="message" name="message" placeholder="${t.form_message_placeholder}" required></textarea>
+            </div>
+            <div class="form-group-right">
+                <button type="submit" class="btn" id="submitWarningForm">${t.form_submit}</button>
+            </div>
+        </form>
+    `;
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "bot-message";
+    wrapper.innerHTML = formHtml;
+
+    chat.appendChild(wrapper);
+    chat.scrollTop = chat.scrollHeight;
+
+    const form = wrapper.querySelector("#warningForm");
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+
+        fetch("/admin/submitMessage", {
+            method: "POST",
+            body: formData
+        })
+        .then(response => {
+            if (response.ok) {
+                appendMessage(t.form_success, "bot");
+                form.reset();
+                form.style.display = "none";
+            } else {
+                appendMessage(t.form_error, "bot");
+            }
+        })
+        .catch(error => {
+            console.error(error);
+            appendMessage(t.form_error, "bot");
+        });
+    });
+}
+
+
+
+</script>
+
+</body>
+</html>

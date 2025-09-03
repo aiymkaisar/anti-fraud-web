@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admın-panel</title>
+    <style>
+        body {
+            background: #f5f5f5;
+            color: #333;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            color: #444;
+        }
+
+        .form-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            margin: 20px auto;
+        }
+
+        input, button {
+            margin: 10px 0;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            display: block;
+            width: 100%;
+        }
+
+        input {
+            background: white;
+            color: #333;
+        }
+
+        input::placeholder {
+            color: #666;
+        }
+
+        label {
+            display: inline-block;
+            margin: 10px;
+        }
+
+        button {
+            background: #64b5f6;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #42a5f5;
+        }
+
+        table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #eee;
+        }
+
+        img {
+            max-width: 100px;
+            border-radius: 5px;
+        }
+
+        .delete-btn {
+            background: #64b5f6;
+        }
+
+        .delete-btn:hover {
+            background: #42a5f5;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 5px;
+            }
+
+            .form-container {
+                padding: 15px;
+                width: 95%;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            input, button {
+                padding: 8px;
+                font-size: 14px;
+            }
+
+            table {
+                width: 95%;
+            }
+            th, td {
+                padding: 6px;
+                font-size: 0.6rem;
+            }
+            td span, td b {
+                font-size: 0.4rem;
+            }
+
+            img {
+                max-width: 60px;
+            }
+        }
+        @media (max-width: 480px) {
+            th, td {
+                padding: 4px;
+                font-size: 0.5rem;
+            }
+            td span, td b {
+                font-size: 0.4rem;
+                line-height: 1.2;
+            }
+            td:before {
+                font-size: 0.4rem;
+            }
+
+            img {
+                max-width: 40px;
+            }
+
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+
+            tr {
+                border: 1px solid #ccc;
+                margin-bottom: 10px;
+                border-radius: 5px;
+            }
+
+            td {
+                border: none;
+                border-bottom: 1px solid #eee;
+                position: relative;
+                padding-left: 50%;
+                text-align: left;
+                font-size: 0.5rem;
+            }
+
+            td span, td b {
+                font-size: 0.4rem;
+                line-height: 1.2;
+            }
+
+            td:before {
+                position: absolute;
+                top: 6px;
+                left: 6px;
+                width: 45%;
+                padding-right: 10px;
+                white-space: nowrap;
+                font-weight: bold;
+                text-align: left;
+                font-size: 0.5rem;
+            }
+
+            /* Добавление подписей для мобильной версии таблицы тестов */
+            tr:nth-of-type(even) {
+                background-color: #f9f9f9;
+            }
+
+            table:nth-of-type(1) td:nth-of-type(1):before { content: "Sýret"; }
+            table:nth-of-type(1) td:nth-of-type(2):before { content: "Túri"; }
+            table:nth-of-type(1) td:nth-of-type(3):before { content: "Túsindirý"; }
+            table:nth-of-type(1) td:nth-of-type(4):before { content: "Joıý"; }
+
+            table:nth-of-type(2) td:nth-of-type(1):before { content: "Silteme / nómir"; }
+            table:nth-of-type(2) td:nth-of-type(2):before { content: "Kúni"; }
+            table:nth-of-type(2) td:nth-of-type(3):before { content: "Habar"; }
+            table:nth-of-type(2) td:nth-of-type(4):before { content: "Joıý"; }
+        }
+
+    </style>
+</head>
+<body>
+
+<h1>Admın-panel</h1>
+
+<div class="form-container">
+    <h2>Jańa test qosyńyz</h2>
+    <form action="/admin/add" method="post" enctype="multipart/form-data">
+        <div>
+            <label for="file">Sýret júkteńiz:</label>
+            <input type="file" id="file" name="file" required>
+        </div>
+
+        <div>
+            <label>
+                <input type="radio" name="isFraud" value="true" required>
+                Alaıaqtar
+            </label>
+            <label>
+                <input type="radio" name="isFraud" value="false">
+                Alaıaqtar emes
+            </label>
+        </div>
+
+        <div>
+            <input type="text" name="explanationRu" placeholder="Объяснение (Русский)" required>
+        </div>
+
+        <div>
+            <input type="text" name="explanationKz" placeholder="Түсіндірме (Қазақша)" required>
+        </div>
+
+        <div>
+            <input type="text" name="explanationEn" placeholder="Explanation (English)" required>
+        </div>
+
+        <div>
+            <button type="submit">Qosý</button>
+        </div>
+    </form>
+</div>
+
+<h2>Test tizimi</h2>
+<table>
+    <tr>
+        <th>Sýret</th>
+        <th>Túri</th>
+        <th>Túsindirý</th>
+        <th>Joıý</th>
+    </tr>
+    <tr th:each="test : ${tests}">
+        <td><img th:src="${test.imageUrl}" alt="Тест"></td>
+        <td th:text="${test.isFraud ? 'Alaıaqtar' : 'Alaıaqtar emes'}"></td>
+        <td>
+            <b>RU:</b> <span th:text="${test.explanationRu}"></span><br>
+            <b>KZ:</b> <span th:text="${test.explanationKz}"></span><br>
+            <b>EN:</b> <span th:text="${test.explanationEn}"></span>
+        </td>
+        <td>
+            <form th:action="@{/admin/delete/{id}(id=${test.id})}" method="post">
+                <button type="submit" class="delete-btn">Joıý</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<h2>Habarlamalar tizimi</h2>
+<table>
+    <tr>
+        <th>Silteme / nómir</th>
+        <th>Kúni</th>
+        <th>Habar</th>
+        <th>Joıý</th>
+    </tr>
+    <tr th:each="message : ${messages}">
+        <td th:text="${message?.text}"></td>
+        <td th:text="${message?.date}"></td>
+        <td th:text="${message?.message}"></td>
+        <td>
+            <form th:action="@{/admin/deleteMessage/{id}(id=${message.id})}" method="post">
+                <button type="submit">Joıý</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
